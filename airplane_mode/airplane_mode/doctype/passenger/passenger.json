@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-21 17:13:07.183828",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_2nan",
+  "airplane_tickets"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_2nan",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "airplane_tickets",
+   "fieldtype": "Data",
+   "label": "Airplane Tickets",
+   "options": "Airplane Ticket"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Airplane Ticket",
+   "link_fieldname": "passenger"
+  }
+ ],
+ "modified": "2025-08-21 17:44:40.974588",
+ "modified_by": "Administrator",
+ "module": "airplane_mode",
+ "name": "Passenger",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
