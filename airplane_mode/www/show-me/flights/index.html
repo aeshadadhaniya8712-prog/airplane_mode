@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+  <h1>All Flights</h1>
+
+  {% for flight in flights %}
+    <div class="flight-card">
+      <p><strong>From:</strong> {{ flight.origin }}</p>
+      <p><strong>To:</strong> {{ flight.destination }}</p>
+      <p><strong>Departure:</strong> {{ frappe.utils.format_datetime(flight.departure_time) }}</p>
+      <p><strong>Duration:</strong> {{ flight.duration }}</p>
+      <a href="/flights/{{ flight.route }}">View Flight</a>
+    </div>
+    <hr>
+  {% endfor %}
+{% endblock %}

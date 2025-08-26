@@ -6,3 +6,31 @@
 
 // 	},
 // });
+frappe.ui.form.on('Airplane Ticket', {
+    refresh: function(frm) {
+        frm.add_custom_button(__('Assign Seat'), function() {
+            open_seat_dialog(frm);
+        });
+    }
+});
+
+function open_seat_dialog(frm) {
+    const d = new frappe.ui.Dialog({
+        title: 'Assign Seat',
+        fields: [
+            {
+                label: 'Seat Number',
+                fieldname: 'seat_number',
+                fieldtype: 'Data',
+                reqd: true
+            }
+        ],
+        primary_action_label: 'Assign',
+        primary_action(values) {
+            frm.set_value('seat', values.seat_number);
+            d.hide();
+        }
+    });
+
+    d.show();
+}

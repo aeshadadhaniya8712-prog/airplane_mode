@@ -1,0 +1,9 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<h1>Flight {{ doc.flight_number }}</h1>
+<p><strong>From:</strong> {{ doc.departure }}</p>
+<p><strong>To:</strong> {{ doc.destination }}</p>
+<p><strong>Departure:</strong> {{ doc.departure_time }}</p>
+<p><strong>Arrival:</strong> {{ doc.arrival_time }}</p>
+{% endblock %}

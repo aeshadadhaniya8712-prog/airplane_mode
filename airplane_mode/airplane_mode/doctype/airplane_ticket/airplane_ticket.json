@@ -6,6 +6,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "airplane",
   "passenger",
   "source_airport",
   "destination_airport",
@@ -15,7 +16,12 @@
   "departure_date",
   "departure_time",
   "duration_of_flight",
-  "status"
+  "status",
+  "add_ons",
+  "flight_price",
+  "total_amount",
+  "seat",
+  "route"
  ],
  "fields": [
   {
@@ -27,7 +33,7 @@
    "reqd": 1
   },
   {
-   "fetch_from": "source_airport.code",
+   "fetch_from": "flight.source_airport_code",
    "fieldname": "source_airport_code",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -36,7 +42,7 @@
    "reqd": 1
   },
   {
-   "fetch_from": "destination_airport.code",
+   "fetch_from": "flight.destination_airport_code",
    "fieldname": "destination_airport_code",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -48,10 +54,11 @@
    "fieldname": "flight",
    "fieldtype": "Link",
    "label": "Flight",
-   "options": "Airplane",
+   "options": "Airplane Flight",
    "reqd": 1
   },
   {
+   "fetch_from": "flight.date_of_departure",
    "fieldname": "departure_date",
    "fieldtype": "Date",
    "in_filter": 1,
@@ -59,12 +66,14 @@
    "reqd": 1
   },
   {
+   "fetch_from": "flight.time_of_departure",
    "fieldname": "departure_time",
    "fieldtype": "Time",
    "label": "Departure Time",
    "reqd": 1
   },
   {
+   "fetch_from": "flight.duration",
    "fieldname": "duration_of_flight",
    "fieldtype": "Duration",
    "label": "Duration of Flight",
@@ -93,6 +102,40 @@
    "label": "Label",
    "options": "Booked\nChecked-In\nBoarded",
    "reqd": 1
+  },
+  {
+   "fieldname": "add_ons",
+   "fieldtype": "Table",
+   "label": "Add ons",
+   "options": "Airplane Ticket Add-on Item"
+  },
+  {
+   "fieldname": "flight_price",
+   "fieldtype": "Currency",
+   "label": "Flight Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Link",
+   "label": "Route",
+   "options": "Airplane Flight"
+  },
+  {
+   "fieldname": "seat",
+   "fieldtype": "Data",
+   "label": "Seat"
+  },
+  {
+   "fieldname": "airplane",
+   "fieldtype": "Link",
+   "label": "airplane",
+   "options": "Airplane"
   }
  ],
  "grid_page_length": 50,
@@ -103,7 +146,7 @@
    "link_fieldname": "airplanes"
   }
  ],
- "modified": "2025-08-22 06:12:39.255136",
+ "modified": "2025-08-26 17:58:35.997305",
  "modified_by": "Administrator",
  "module": "airplane_mode",
  "name": "Airplane Ticket",

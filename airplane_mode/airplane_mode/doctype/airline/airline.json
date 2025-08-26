@@ -6,10 +6,12 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "airline_name",
   "founding_year",
   "customer_care_number",
   "headquarters",
-  "airplanes"
+  "airplanes",
+  "website"
  ],
  "fields": [
   {
@@ -36,12 +38,23 @@
    "fieldtype": "Select",
    "label": "Airplanes",
    "options": "Airplane"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "airline_name",
+   "fieldtype": "Data",
+   "label": "airline_name"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-21 17:10:38.597355",
+ "modified": "2025-08-26 10:41:27.461158",
  "modified_by": "Administrator",
  "module": "airplane_mode",
  "name": "Airline",
