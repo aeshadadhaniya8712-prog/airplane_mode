@@ -1,14 +1,15 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "Format:{Airlinename}-{###}",
+ "autoname": "formate:-airline-.###",
  "creation": "2025-08-21 12:04:30.692208",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "model",
   "airline",
-  "capacity"
+  "capacity",
+  "initial_audit_completed"
  ],
  "fields": [
   {
@@ -32,12 +33,19 @@
    "in_list_view": 1,
    "label": "Capacity",
    "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:frappe.user.has_role(\"Airport Authority Personnel\")\r\n",
+   "fieldname": "initial_audit_completed",
+   "fieldtype": "Check",
+   "label": "Initial Audit Completed"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-21 14:15:20.146330",
+ "modified": "2025-08-26 18:23:56.719851",
  "modified_by": "Administrator",
  "module": "airplane_mode",
  "name": "Airplane",
