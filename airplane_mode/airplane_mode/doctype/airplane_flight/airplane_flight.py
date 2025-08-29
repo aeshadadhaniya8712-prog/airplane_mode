@@ -1,14 +1,39 @@
-# Copyright (c) 2025, sanskar techno lab and contributors
+# Copyright (c) 2025, Tushar Prajapati  and contributors
 # For license information, please see license.txt
-
+ 
+import frappe
 from frappe.model.document import Document
-
-class WebsiteConfig:
-    condition_field = "published"  # or your field name
-    page_title_field = "title"     # optional
-
+ 
+ 
 class AirplaneFlight(Document):
-    website = WebsiteConfig
+    def on_submit(self):
+ 
+        self.db_seat("status","complated")
+    def autoname(self):
+        self.route = f"{self.source_airport.lower()}-to-{self.destination_airport.lower()}-{self.date_of_departure}"
+               
+from frappe.utils.background_jobs import enqueue
+ 
+def on_update(doc, method):
+    # Check if gate changed
+        if doc.has_value_changed("gate_number"):
+                enqueue(update_tickets_gate, flight=doc.name, new_gate=doc.gate_number)
+ 
+def update_tickets_gate(flight, new_gate):
+    tickets = frappe.get_all("Airplane Ticket", filters={"airplane_flight": flight}, pluck="name")
+    for ticket in tickets:
+        frappe.db.set_value("Airplane Ticket", ticket, "gate_number", new_gate)
+    frappe.db.commit()
+ 
+ 
+from frappe.website.website_generator import WebsiteGenerator
+ 
+class AirplaneFlight(WebsiteGenerator):
+    website = frappe._dict(
+        template = "templates/includes/detail.html",
+        condition_field = "is_published",
+        page_title_field = "airplan"
+    )
 
 
 

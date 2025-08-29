@@ -1,0 +1,16 @@
+{% for flight in items %}
+  <div class="flight-card" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;">
+    <h4>
+      {{ frappe.db.get_value("Airplane", flight.airplane, "airplane") }}
+    </h4>
+    <p>{{ airplane_flight.source_airport_code }} → {{ airplane_flight.destination_airport_code }}</p>
+    <p>
+      {{ airplane_flight.date_of_departure}} | {{ airplane_flight.time_of_departure }}
+      {{ airplane_flight.duration}}
+    </p>
+    <a href="{{ flight.route }}">View Flight</a>
+  </div>
+{% endfor %}
+
+ 
+ 
