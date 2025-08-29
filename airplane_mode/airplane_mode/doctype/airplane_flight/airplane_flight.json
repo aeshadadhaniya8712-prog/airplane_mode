@@ -16,7 +16,8 @@
   "destination_airport",
   "source_airport_code",
   "destination_airport_code",
-  "route"
+  "route",
+  "crew_members"
  ],
  "fields": [
   {
@@ -84,6 +85,12 @@
    "fieldtype": "Data",
    "label": "Route",
    "options": "airplane-flight"
+  },
+  {
+   "fieldname": "crew_members",
+   "fieldtype": "Table",
+   "label": "Crew Members",
+   "options": "Flight Crew Member"
   }
  ],
  "grid_page_length": 50,
@@ -94,7 +101,7 @@
    "link_fieldname": "flight"
   }
  ],
- "modified": "2025-08-26 14:06:17.704698",
+ "modified": "2025-08-27 11:04:20.705934",
  "modified_by": "Administrator",
  "module": "airplane_mode",
  "name": "Airplane Flight",

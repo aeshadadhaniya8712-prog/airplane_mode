@@ -1,15 +1,14 @@
 # Copyright (c) 2025, sanskar techno lab and contributors
 # For license information, please see license.txt
 
-import frappe
-from frappe.website.website_generator import WebsiteGenerator
-
 from frappe.model.document import Document
 
-class AirplaneFlight(Document):
-    pass
+class WebsiteConfig:
+    condition_field = "published"  # or your field name
+    page_title_field = "title"     # optional
 
-    def on_submit(self):
-        self.status = "Completed"
+class AirplaneFlight(Document):
+    website = WebsiteConfig
+
 
 

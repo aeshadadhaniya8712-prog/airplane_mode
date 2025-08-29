@@ -246,6 +246,20 @@ app_license = "mit"
 #doctype_js = {
 #    "Airline": "public/js/airline_web_form.js"
 #}
+#
+#after_install = "your_app.install.create_default_shop_types"
+
+
+# Not strictly needed if using @frappe.whitelist, but good practice
+# doc_events = {
+#     "Shop": {
+#         "on_update": "airplane_mode.api.create_shop"
+#     }
+# }
+
+
+
+
 
 
 

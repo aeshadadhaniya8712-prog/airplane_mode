@@ -1,0 +1,17 @@
+{% set shop = frappe.get_doc("Shop", "ABC") %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ shop.shop_name }}</title>
+    <link rel="stylesheet" href="/assets/airplane_mode/css/shop.css">
+</head>
+<body>
+    <h1>{{ shop.shop_name }}</h1>
+    <p><b>Shop Number:</b> {{ shop.shop_number }}</p>
+    <p><b>Status:</b> {{ shop.status }}</p>
+    <p><b>Area:</b> {{ shop.area }} sq.ft.</p>
+
+    <a href="/shop-lead?shop={{ shop.name }}">Interested in Renting?</a>
+</body>
+</html>
